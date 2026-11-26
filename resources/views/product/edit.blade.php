@@ -405,7 +405,7 @@
         <div class="brand-name">MYFOOT Admin Panel</div>
     </div>
 
-    <a href="{{ route('admin.products.create') }}" class="topbar-link">
+    <a href="{{ route('admin.products') }}" class="topbar-link">
         Lihat Halaman Admin
     </a>
 </header>
@@ -413,7 +413,7 @@
 <main class="page-container">
     <section class="edit-card">
 
-        <a href="{{ route('admin.products.create') }}" class="back-link">
+        <a href="{{ route('admin.products') }}" class="back-link">
             <span aria-hidden="true">&larr;</span>
             Kembali ke Halaman Admin
         </a>
@@ -625,7 +625,7 @@
             </div>
 
             <div class="form-actions">
-                <a href="{{ route('admin.products.create') }}" class="btn btn-back">
+                <a href="{{ route('admin.products') }}" class="btn btn-back">
                     <span aria-hidden="true">&larr;</span>
                     Kembali
                 </a>

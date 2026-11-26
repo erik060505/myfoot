@@ -3,25 +3,26 @@
 use App\Http\Controllers\AboutController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\HomeController;
 
 Route::redirect('/', '/login');
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/admin/products/create', [ProductController::class, 'create'])
-        ->name('admin.products.create');
+    Route::get('/admin/products', [AdminController::class, 'index'])
+        ->name('admin.products');
 
-    Route::post('/admin/products', [ProductController::class, 'store'])
+    Route::post('/admin/products', [AdminController::class, 'store'])
         ->name('admin.products.store');
 
-    Route::get('/admin/products/{product}/edit', [ProductController::class, 'edit'])
+    Route::get('/admin/products/{product}/edit', [AdminController::class, 'edit'])
         ->name('admin.products.edit');
 
-    Route::put('/admin/products/{product}', [ProductController::class, 'update'])
+    Route::put('/admin/products/{product}', [AdminController::class, 'update'])
         ->name('admin.products.update');
 
-    Route::delete('/admin/products/{id}', [ProductController::class, 'destroy'])
+    Route::delete('/admin/products/{id}', [AdminController::class, 'destroy'])
         ->name('admin.products.destroy');
 });
 

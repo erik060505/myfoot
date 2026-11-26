@@ -63,11 +63,12 @@ class ProductController extends Controller
             ]);
 
             // Mengaktifkan kembali redirect dengan pesan sukses
-            return redirect()->route('admin.products.create')->with('success', 'Produk berhasil ditambahkan!');
+            return redirect()->route('admin.products')->with('success', 'Produk berhasil ditambahkan!');
         } catch (\Exception $e) {
             dd($e);
         }
     }
+
     public function destroy($id)
     {
         $product = Product::findOrFail($id);
@@ -108,7 +109,7 @@ class ProductController extends Controller
         $product->update($validated);
 
         return redirect()
-            ->route('admin.products.create') // Sesuaikan dengan route halaman admin kamu
+            ->route('admin.products') // Sesuaikan dengan route halaman admin kamu
             ->with('success', 'Produk berhasil diperbarui.');
     }
 

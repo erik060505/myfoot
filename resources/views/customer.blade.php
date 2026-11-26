@@ -555,7 +555,7 @@
             <!-- ADMIN PANEL: KHUSUS ADMIN -->
             @auth
                 @if (auth()->user()->role === 'admin')
-                    <a href="{{ route('admin.products.create') }}" class="admin-link">
+                    <a href="{{ route('admin.products') }}" class="admin-link">
                         <i class="fa-solid fa-user-gear"></i>
                         Admin Panel
                     </a>

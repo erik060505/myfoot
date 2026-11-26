@@ -44,7 +44,7 @@
 
             @auth
                 @if (auth()->user()->role === 'admin')
-                    <a href="{{ route('admin.products.create') }}"
+                    <a href="{{ route('admin.products') }}"
                        class="bg-neutral-900 text-white px-3.5 py-2 rounded-lg text-xs font-semibold hover:bg-neutral-800">
                         <i class="fa-solid fa-user-gear mr-1"></i> Admin Panel
                     </a>

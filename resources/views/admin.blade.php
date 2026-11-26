@@ -873,7 +873,7 @@
         @endauth
 
         <!-- LIHAT WEBSITE -->
-        <a href="{{ route('customer.products') }}" class="customer-link">
+        <a href="{{ route('home') }}" class="customer-link">
             <i class="fa-solid fa-store"></i>
             <span>Lihat Website Toko</span>
         </a>

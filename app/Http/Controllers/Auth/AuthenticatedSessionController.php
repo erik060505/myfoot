@@ -31,9 +31,9 @@ class AuthenticatedSessionController extends Controller
         $role = auth()->user()->role;
 
         if($role === 'admin'){
-            return redirect()->intended(route('admin.products.create', absolute: false));
+            return redirect()->intended(route('admin.products', absolute: false));
         }elseif($role === 'customer'){
-                return redirect()->intended(route('customer.products', absolute: false));
+                return redirect()->intended(route('home', absolute: false));
         }
 
     }
