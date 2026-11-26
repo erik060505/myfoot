@@ -124,11 +124,22 @@ class AdminController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
         $product = Product::findOrFail($id);
+        $productId = $product->id;
 
         $product->delete();
+
+        // Hapus item produk tersebut dari session cart jika ada
+        if ($request->hasSession() && $request->session()->has('cart')) {
+            $cart = $request->session()->get('cart', []);
+
+            if (array_key_exists($productId, $cart)) {
+                unset($cart[$productId]);
+                $request->session()->put('cart', $cart);
+            }
+        }
 
         return redirect()
             ->back()
