@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\OrderController;
 
 Route::redirect('/', '/login');
 
@@ -43,6 +45,18 @@ Route::middleware('auth')->group(function () {
         ->name('cart.add');
     Route::patch('/cart/{id}/quantity', [CartController::class, 'patch'])->name('cart.quantity');
     Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.remove');
+
+    Route::post('/checkout', [CheckoutController::class, 'checkout'])
+        ->name('checkout.process');
+
+    Route::get('/orders', [OrderController::class, 'index'])
+        ->name('orders.index');
+    Route::get('/orders/{id}', [OrderController::class, 'show'])
+        ->name('orders.show');
 });
+
+// Midtrans Notification / Webhook
+Route::post('/midtrans/notification', [CheckoutController::class, 'notification'])
+    ->name('midtrans.notification');
 
 require __DIR__ . '/auth.php';

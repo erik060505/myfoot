@@ -23,6 +23,10 @@
                class="{{ request()->routeIs('products') ? 'text-neutral-950 font-bold' : 'text-gray-600 hover:text-neutral-950 font-medium' }}">
                 Products
             </a>
+            <a href="{{ route('orders.index') }}"
+               class="{{ request()->routeIs('orders.*') ? 'text-neutral-950 font-bold' : 'text-gray-600 hover:text-neutral-950 font-medium' }}">
+                My Orders
+            </a>
             {{-- <a href="{{ route('reviews') }}"
                class="{{ request()->routeIs('reviews') ? 'text-neutral-950 font-bold' : 'text-gray-600 hover:text-neutral-950 font-medium' }}">
                 Reviews

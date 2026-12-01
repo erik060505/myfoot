@@ -133,31 +133,45 @@
                     <span>Rp{{ number_format($totalAmount, 0, ',', '.') }}</span>
                 </div>
 
-                <form action="#" method="POST" class="space-y-3">
+                <form action="{{ route('checkout.process') }}" method="POST" class="space-y-3">
                     @csrf
+
                     <h4 class="font-semibold text-sm text-neutral-900">Data Pengiriman</h4>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-600 mb-1">Nama Lengkap</label>
-                        <input type="text" name="customer_name" required placeholder="Nama penerima"
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">
+                            Nama Lengkap
+                        </label>
+
+                        <input type="text" name="customer_name" required value="{{ old('customer_name') }}"
+                            placeholder="Nama penerima"
                             class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-600 mb-1">Nomor Telepon</label>
-                        <input type="tel" name="customer_phone" required placeholder="08123456789"
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">
+                            Nomor Telepon
+                        </label>
+
+                        <input type="tel" name="customer_phone" required value="{{ old('customer_phone') }}"
+                            placeholder="08123456789"
                             class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-600 mb-1">Alamat Pengiriman</label>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">
+                            Alamat Pengiriman
+                        </label>
+
                         <textarea name="customer_address" rows="2" required placeholder="Alamat lengkap pengiriman"
-                            class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm"></textarea>
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm">{{ old('customer_address') }}</textarea>
                     </div>
 
                     <button type="submit" @disabled(empty($cart))
                         class="w-full bg-neutral-900 text-white py-2.5 rounded-md text-sm font-semibold hover:bg-neutral-800 disabled:bg-gray-300 disabled:cursor-not-allowed">
-                        Lanjut ke Pembayaran QRIS
+
+                        Lanjut ke Pembayaran
+
                     </button>
                 </form>
             </div>
