@@ -3,10 +3,10 @@
         <div class="bg-white border border-gray-200 rounded-xl p-8 md:p-12 mb-10 flex flex-col md:flex-row items-center justify-between gap-8">
             <div class="flex-1">
                 <h1 class="text-3xl md:text-4xl font-bold text-neutral-900 leading-tight mb-4">
-                    Sistem Informasi Penjualan Sepatu E-Commerce
+                    Walk Your Way. Own Your Style.
                 </h1>
                 <p class="text-gray-600 text-base mb-6">
-                    Integrasi langsung dengan manajemen inventaris real-time untuk kemudahan belanja sepatu original berkualitas.
+                    Discover shoes that match your style, elevate your confidence, and make every step count.
                 </p>
                 <a href="{{ route('products') }}"
                    class="inline-block bg-neutral-900 text-white px-6 py-3 rounded-md font-semibold text-sm hover:bg-neutral-800">

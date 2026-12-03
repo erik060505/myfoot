@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Midtrans\Config;
 use Midtrans\Snap;
 use Midtrans\Notification;
+use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
 {
@@ -114,8 +115,13 @@ class CheckoutController extends Controller
             Config::$isSanitized = true;
             Config::$is3ds = true;
 
-            // ID transaksi unik untuk Midtrans.
-            $midtransOrderId = 'MYFOOT-' . $order->id;
+            // Membuat ID transaksi unik untuk Midtrans.
+            $randomCode = strtoupper(Str::random(8));
+
+            $midtransOrderId = 'MYFOOT-' . $order->id . '-' . $randomCode;
+            $order->update([
+            'midtrans_order_id' => $midtransOrderId,
+        ]);
 
             $params = [
                 'transaction_details' => [
@@ -174,12 +180,16 @@ class CheckoutController extends Controller
             $paymentType = $notification->payment_type;
             $transactionId = $notification->transaction_id;
 
-            // MYFOOT-123 -> 123
-            if (!preg_match('/^MYFOOT-(\d+)$/', $midtransOrderId, $matches)) {
-                return response()->json(['message' => 'Invalid order ID'], 400);
-            }
+                    $order = Order::where('midtrans_order_id', $midtransOrderId)
+                    ->first();
 
-            $orderId = (int) $matches[1];
+                    if (!$order) {
+                    return response()->json([
+                    'message' => 'Order not found'
+                    ], 404);
+        }
+
+                $orderId = $order->id;
 
             DB::transaction(function () use (
                 $orderId,

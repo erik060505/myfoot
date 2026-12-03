@@ -18,6 +18,7 @@ class Order extends Model
         'payment_type',
         'transaction_id',
         'paid_at',
+        'midtrans_order_id',
     ];
 
     protected $casts = [
