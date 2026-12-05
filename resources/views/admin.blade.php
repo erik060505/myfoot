@@ -920,7 +920,7 @@
                 <div class="stat-top">
                     <h4>TOTAL PESANAN SELESAI</h4>
                     <div class="stat-icon">
-                        <i class="fa-solid fa-box-check"></i>
+                        <i class="fa-solid fa-square-check"></i>
                     </div>
                 </div>
 

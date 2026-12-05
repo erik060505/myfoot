@@ -15,11 +15,14 @@
             </div>
 
             <div class="flex-1 flex justify-center w-full">
-                <div class="w-full max-w-sm h-60 bg-gray-100 border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center text-gray-500">
-                    <i class="fa-solid fa-shoe-prints text-5xl mb-3"></i>
-                    <span class="font-semibold text-sm">Featured Sneaker</span>
-                </div>
-            </div>
+    <div class="w-full max-w-sm h-60 rounded-xl overflow-hidden">
+        <img 
+            src="{{ asset('img/menarik.jpg') }}" 
+            alt="Featured Sneaker"
+            class="w-full h-full object-cover rounded-xl"
+        >
+    </div>
+</div>
         </div>
 
         <h2 class="text-2xl font-bold text-neutral-900 mb-5">Produk Unggulan</h2>
