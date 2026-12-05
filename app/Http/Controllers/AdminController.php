@@ -3,8 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Order;
+use App\Models\Payment;
 use App\Models\Product;
 use Illuminate\Http\Request;
+
+use Illuminate\Support\Number;
 
 class AdminController extends Controller
 {
@@ -18,7 +22,21 @@ class AdminController extends Controller
             ->paginate(5)
             ->withQueryString();
 
-        return view('admin', compact('categories', 'products'));
+        $totalPenjualan = (int) Order::where('order_status', 'Paid')->sum('total_price');
+        $totalRupiah = $this->formatRupiah($totalPenjualan);
+
+        $totalPesananSelesai = Order::where('order_status', 'Paid')->count();
+        // dd($totalPesananSelesai);
+
+        return view('admin', compact('categories', 'products', 'totalRupiah', 'totalPesananSelesai'));
+    }
+
+    private function formatRupiah(int|float|null $angka, bool $withDecimal = false): string
+    {
+        $nilai = (float) ($angka ?? 0);
+        $desimal = $withDecimal ? 2 : 0;
+
+        return Number::currency($nilai, in: 'IDR', locale: 'id', precision: $desimal);
     }
 
     /**

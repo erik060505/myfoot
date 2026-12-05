@@ -120,8 +120,8 @@ class CheckoutController extends Controller
 
             $midtransOrderId = 'MYFOOT-' . $order->id . '-' . $randomCode;
             $order->update([
-            'midtrans_order_id' => $midtransOrderId,
-        ]);
+                'midtrans_order_id' => $midtransOrderId,
+            ]);
 
             $params = [
                 'transaction_details' => [
@@ -180,16 +180,16 @@ class CheckoutController extends Controller
             $paymentType = $notification->payment_type;
             $transactionId = $notification->transaction_id;
 
-                    $order = Order::where('midtrans_order_id', $midtransOrderId)
-                    ->first();
+            $order = Order::where('midtrans_order_id', $midtransOrderId)
+                ->first();
 
-                    if (!$order) {
-                    return response()->json([
+            if (!$order) {
+                return response()->json([
                     'message' => 'Order not found'
-                    ], 404);
-        }
+                ], 404);
+            }
 
-                $orderId = $order->id;
+            $orderId = $order->id;
 
             DB::transaction(function () use (
                 $orderId,

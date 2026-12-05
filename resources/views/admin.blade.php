@@ -1,13 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MYFOOT | Admin Dashboard</title>
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -47,7 +46,10 @@
             color: inherit;
         }
 
-        button, input, select, textarea {
+        button,
+        input,
+        select,
+        textarea {
             font: inherit;
         }
 
@@ -765,121 +767,121 @@
         }
 
         /* HEADER ACTIONS */
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-/* LOGOUT BUTTON */
-.logout-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
+        /* LOGOUT BUTTON */
+        .logout-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
 
-    padding: 11px 18px;
-    background: #fff;
-    color: #374151;
+            padding: 11px 18px;
+            background: #fff;
+            color: #374151;
 
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
 
-    font-size: 13px;
-    font-weight: 600;
+            font-size: 13px;
+            font-weight: 600;
 
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
 
-.logout-btn i {
-    font-size: 14px;
-    transition: transform 0.25s ease;
-}
+        .logout-btn i {
+            font-size: 14px;
+            transition: transform 0.25s ease;
+        }
 
-.logout-btn:hover {
-    background: #fef2f2;
-    color: #dc2626;
-    border-color: #fecaca;
-    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.08);
-}
+        .logout-btn:hover {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #fecaca;
+            box-shadow: 0 3px 10px rgba(220, 38, 38, 0.08);
+        }
 
-.logout-btn:hover i {
-    transform: translateX(3px);
-}
+        .logout-btn:hover i {
+            transform: translateX(3px);
+        }
 
-/* CUSTOMER WEBSITE BUTTON */
-.customer-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
+        /* CUSTOMER WEBSITE BUTTON */
+        .customer-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
 
-    padding: 11px 18px;
-    background: #111827;
-    color: #fff;
+            padding: 11px 18px;
+            background: #111827;
+            color: #fff;
 
-    border: 1px solid #111827;
-    border-radius: 10px;
+            border: 1px solid #111827;
+            border-radius: 10px;
 
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
 
-    transition: all 0.25s ease;
-}
+            transition: all 0.25s ease;
+        }
 
-.customer-link:hover {
-    background: #374151;
-    border-color: #374151;
-    transform: translateY(-1px);
-}
+        .customer-link:hover {
+            background: #374151;
+            border-color: #374151;
+            transform: translateY(-1px);
+        }
 
-.customer-link i {
-    font-size: 14px;
-}
+        .customer-link i {
+            font-size: 14px;
+        }
 
-/* LOGOUT FORM */
-.header-actions form {
-    margin: 0;
-}
+        /* LOGOUT FORM */
+        .header-actions form {
+            margin: 0;
+        }
     </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-<header class="topbar">
-    <div class="logo-container">
-        <div class="logo-circle">MF</div>
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="logo-container">
+            <div class="logo-circle">MF</div>
 
-        <div>
-            <div class="brand-title">MYFOOT Admin Panel</div>
-            <div class="brand-subtitle">Shoe Sales Management System</div>
+            <div>
+                <div class="brand-title">MYFOOT Admin Panel</div>
+                <div class="brand-subtitle">Shoe Sales Management System</div>
+            </div>
         </div>
-    </div>
 
-    <div class="header-actions">
+        <div class="header-actions">
 
-        <!-- LOGOUT -->
-        @auth
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="logout-btn">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span>Logout</span>
-                </button>
-            </form>
-        @endauth
+            <!-- LOGOUT -->
+            @auth
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="logout-btn">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
+            @endauth
 
-        <!-- LIHAT WEBSITE -->
-        <a href="{{ route('home') }}" class="customer-link">
-            <i class="fa-solid fa-store"></i>
-            <span>Lihat Website Toko</span>
-        </a>
+            <!-- LIHAT WEBSITE -->
+            <a href="{{ route('home') }}" class="customer-link">
+                <i class="fa-solid fa-store"></i>
+                <span>Lihat Website Toko</span>
+            </a>
 
-    </div>
-</header>
+        </div>
+    </header>
 
     <main class="container">
 
@@ -910,7 +912,7 @@
                     </div>
                 </div>
 
-                <p id="admin-stat-sales">Rp0</p>
+                <p id="admin-stat-sales">{{ $totalRupiah }}</p>
                 <div class="stat-note">Akumulasi penjualan</div>
             </div>
 
@@ -922,7 +924,7 @@
                     </div>
                 </div>
 
-                <p id="admin-stat-orders">0</p>
+                <p id="admin-stat-orders">{{ $totalPesananSelesai }}</p>
                 <div class="stat-note">Pesanan berstatus selesai</div>
             </div>
 
@@ -967,9 +969,7 @@
                 </div>
             @endif
 
-            <form action="{{ route('admin.products.store') }}"
-                  method="POST"
-                  enctype="multipart/form-data">
+            <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
 
                 @csrf
 
@@ -977,14 +977,8 @@
 
                     <div class="form-group">
                         <label for="add-p-name">Nama Produk</label>
-                        <input
-                            type="text"
-                            id="add-p-name"
-                            name="product_name"
-                            value="{{ old('product_name') }}"
-                            required
-                            placeholder="Contoh: Vans Old Skool"
-                        >
+                        <input type="text" id="add-p-name" name="product_name" value="{{ old('product_name') }}"
+                            required placeholder="Contoh: Vans Old Skool">
                         @error('product_name')
                             <span class="field-error">{{ $message }}</span>
                         @enderror
@@ -992,14 +986,8 @@
 
                     <div class="form-group">
                         <label for="add-p-brand">Brand / Merek</label>
-                        <input
-                            type="text"
-                            id="add-p-brand"
-                            name="brand"
-                            value="{{ old('brand') }}"
-                            required
-                            placeholder="Contoh: Vans"
-                        >
+                        <input type="text" id="add-p-brand" name="brand" value="{{ old('brand') }}" required
+                            placeholder="Contoh: Vans">
                         @error('brand')
                             <span class="field-error">{{ $message }}</span>
                         @enderror
@@ -1011,10 +999,7 @@
                             <option value="">Pilih kategori produk</option>
 
                             @foreach ($categories as $c)
-                                <option
-                                    value="{{ $c->id }}"
-                                    @selected(old('category_id') == $c->id)
-                                >
+                                <option value="{{ $c->id }}" @selected(old('category_id') == $c->id)>
                                     {{ $c->category_name }}
                                 </option>
                             @endforeach
@@ -1026,15 +1011,8 @@
 
                     <div class="form-group">
                         <label for="add-p-size">Ukuran Sepatu</label>
-                        <input
-                            type="number"
-                            id="add-p-size"
-                            name="size"
-                            value="{{ old('size') }}"
-                            min="1"
-                            required
-                            placeholder="Contoh: 42"
-                        >
+                        <input type="number" id="add-p-size" name="size" value="{{ old('size') }}" min="1"
+                            required placeholder="Contoh: 42">
                         @error('size')
                             <span class="field-error">{{ $message }}</span>
                         @enderror
@@ -1042,15 +1020,8 @@
 
                     <div class="form-group">
                         <label for="add-p-price">Harga (Rp)</label>
-                        <input
-                            type="number"
-                            id="add-p-price"
-                            name="price"
-                            value="{{ old('price') }}"
-                            min="0"
-                            required
-                            placeholder="Contoh: 1000000"
-                        >
+                        <input type="number" id="add-p-price" name="price" value="{{ old('price') }}"
+                            min="0" required placeholder="Contoh: 1000000">
                         @error('price')
                             <span class="field-error">{{ $message }}</span>
                         @enderror
@@ -1058,15 +1029,8 @@
 
                     <div class="form-group">
                         <label for="add-p-stock">Jumlah Stok</label>
-                        <input
-                            type="number"
-                            id="add-p-stock"
-                            name="stock_quantity"
-                            value="{{ old('stock_quantity') }}"
-                            min="0"
-                            required
-                            placeholder="Contoh: 10"
-                        >
+                        <input type="number" id="add-p-stock" name="stock_quantity"
+                            value="{{ old('stock_quantity') }}" min="0" required placeholder="Contoh: 10">
                         @error('stock_quantity')
                             <span class="field-error">{{ $message }}</span>
                         @enderror
@@ -1074,12 +1038,7 @@
 
                     <div class="form-group full-width">
                         <label for="add-p-description">Deskripsi Produk</label>
-                        <textarea
-                            id="add-p-description"
-                            name="description"
-                            rows="4"
-                            placeholder="Tuliskan deskripsi produk..."
-                        >{{ old('description') }}</textarea>
+                        <textarea id="add-p-description" name="description" rows="4" placeholder="Tuliskan deskripsi produk...">{{ old('description') }}</textarea>
                         @error('description')
                             <span class="field-error">{{ $message }}</span>
                         @enderror
@@ -1087,15 +1046,11 @@
 
                     <div class="form-group full-width">
                         <label for="add-p-image">Gambar Produk</label>
-                        <input
-                            type="file"
-                            id="add-p-image"
-                            name="image"
-                            accept="image/jpeg,image/png,image/webp"
-                            required
-                        >
+                        <input type="file" id="add-p-image" name="image"
+                            accept="image/jpeg,image/png,image/webp" required>
                         <span class="form-help">
-                            Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB jika validasi controller kamu menggunakan batas tersebut.
+                            Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB jika validasi controller kamu menggunakan
+                            batas tersebut.
                         </span>
                         @error('image')
                             <span class="field-error">{{ $message }}</span>
@@ -1184,7 +1139,8 @@
                                 </td>
 
                                 <td>
-                                    <span class="stock-label {{ $c->stock_quantity <= 0 ? 'out-stock' : ($c->stock_quantity <= 5 ? 'low-stock' : '') }}">
+                                    <span
+                                        class="stock-label {{ $c->stock_quantity <= 0 ? 'out-stock' : ($c->stock_quantity <= 5 ? 'low-stock' : '') }}">
                                         {{ $c->stock_quantity <= 0 ? 'Habis' : $c->stock_quantity . ' unit' }}
                                     </span>
                                 </td>
@@ -1192,17 +1148,13 @@
                                 <td>
                                     <div class="action-group">
 
-                                        <a href="{{ route('admin.products.edit', $c->id) }}"
-                                           class="btn-edit">
+                                        <a href="{{ route('admin.products.edit', $c->id) }}" class="btn-edit">
                                             <i class="fa-solid fa-pen-to-square"></i>
                                             Edit
                                         </a>
 
-                                        <form
-                                            action="{{ route('admin.products.destroy', $c->id) }}"
-                                            method="POST"
-                                            onsubmit="return confirm('Apakah kamu yakin ingin menghapus produk {{ addslashes($c->product_name) }}?')"
-                                        >
+                                        <form action="{{ route('admin.products.destroy', $c->id) }}" method="POST"
+                                            onsubmit="return confirm('Apakah kamu yakin ingin menghapus produk {{ addslashes($c->product_name) }}?')">
                                             @csrf
                                             @method('DELETE')
 
@@ -1252,4 +1204,5 @@
     </footer>
 
 </body>
+
 </html>
